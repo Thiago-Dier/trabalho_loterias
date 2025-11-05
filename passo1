@@ -1,0 +1,58 @@
+<?php
+
+function validarQuantidadeDezenas($regras, $jogo, $qtd) {
+    if (!isset($regras[$jogo])) {
+        return false; 
+    }
+    $min = $regras[$jogo]["minEscolha"];
+    $max = $regras[$jogo]["maxEscolha"];
+    return ($qtd >= $min && $qtd <= $max);
+
+}
+
+// Estrutura centralizada com as regras dos jogos
+$regras = [
+    "mega" => [
+        "nome" => "Mega-Sena",
+        "min" => 1,
+        "max" => 60,
+        "minEscolha" => 6,
+        "maxEscolha" => 20,
+        "precoBase" => 4.50 // exemplo (ajustar conforme dados reais)
+    ],
+    "quina" => [
+        "nome" => "Quina",
+        "min" => 1,
+        "max" => 80,
+        "minEscolha" => 5,
+        "maxEscolha" => 15,
+        "precoBase" => 2.00
+    ],
+    "lotofacil" => [
+        "nome" => "Lotofácil",
+        "min" => 1,
+        "max" => 25,
+        "minEscolha" => 15,
+        "maxEscolha" => 20,
+        "precoBase" => 2.50
+    ],
+    "lotomania" => [
+        "nome" => "Lotomania",
+        "min" => 0,
+        "max" => 99,
+        "minEscolha" => 50,
+        "maxEscolha" => 50,
+        "precoBase" => 1.50
+    ]
+];
+
+//exemp
+$jogo = "mega";
+$qtd = (int) readline("Quantas dezenas (Mega: 6-20)? ");
+
+if (!validarQuantidadeDezenas($regras, $jogo, $qtd)) {
+    echo "Quantidade inválida! Para {$regras[$jogo]['nome']} escolha entre {$regras[$jogo]['minEscolha']} e {$regras[$jogo]['maxEscolha']}.\n";
+    exit;
+}
+echo "Quantidade válida. Pode seguir para gerar as apostas.\n";
+
